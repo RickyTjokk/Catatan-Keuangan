@@ -1,7 +1,7 @@
 {
   "name": "Catatan Keuangan",
   "short_name": "Keuangan",
-  "start_url": "./app.html?v=20261128b",
+  "start_url": "./app.html?v=20261128c",
   "scope": "./",
   "display": "standalone",
   "background_color": "#111827",
