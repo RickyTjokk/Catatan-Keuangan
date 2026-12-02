@@ -23,7 +23,9 @@
   --primary:#2563eb;--primary-soft:#eff6ff;--green:#15803d;--green-soft:#dcfce7;
   --red:#dc2626;--red-soft:#fee2e2;--blue:#0284c7;--blue-soft:#e0f2fe;
   --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 12px rgba(15,23,42,.04);
-  --hero-bg:#111827;--hero-brd:rgba(255,255,255,.08);--hero-chip:rgba(255,255,255,.07);
+  --hero-bg:#111827;--hero-brd:rgba(255,255,255,.08);--hero-chip:rgba(15,23,42,.38);--hero-chip-brd:rgba(255,255,255,.11);
+  --hero-mesh-brd:rgba(165,180,252,.18);
+  --hero-surface:radial-gradient(80% 72% at 8% 108%,rgba(59,130,246,.72) 0%,rgba(59,130,246,0) 66%),radial-gradient(65% 65% at 50% 115%,rgba(99,102,241,.52) 0%,rgba(99,102,241,0) 65%),radial-gradient(78% 68% at 94% 108%,rgba(56,189,248,.45) 0%,rgba(56,189,248,0) 66%),linear-gradient(180deg,#0b0f1a 0%,#0f1626 58%,#131c33 100%);
   --hero-sh:0 8px 24px rgba(15,23,42,.18);
   --ease-out-strong:cubic-bezier(0.23,1,0.32,1);
   --ease-drawer:cubic-bezier(0.32,0.72,0,1);
@@ -34,7 +36,9 @@
     --bg:#090c12;--card:#121722;--text:#f8fafc;--muted:#94a3b8;--line:#1e2738;
     --primary:#3b82f6;--primary-soft:rgba(59,130,246,.16);--green:#22c55e;--green-soft:rgba(34,197,94,.14);
     --red:#f43f5e;--red-soft:rgba(244,63,94,.14);--blue:#38bdf8;--blue-soft:rgba(56,189,248,.14);
-    --shadow:none;--hero-bg:#141b29;--hero-brd:rgba(255,255,255,.09);--hero-chip:rgba(255,255,255,.05);
+    --shadow:none;--hero-bg:#141b29;--hero-brd:rgba(255,255,255,.09);--hero-chip:rgba(15,23,42,.38);--hero-chip-brd:rgba(255,255,255,.11);
+    --hero-mesh-brd:rgba(165,180,252,.16);
+    --hero-surface:radial-gradient(80% 72% at 8% 108%,rgba(59,130,246,.56) 0%,rgba(59,130,246,0) 66%),radial-gradient(65% 65% at 50% 115%,rgba(99,102,241,.40) 0%,rgba(99,102,241,0) 65%),radial-gradient(78% 68% at 94% 108%,rgba(56,189,248,.34) 0%,rgba(56,189,248,0) 66%),linear-gradient(180deg,#0e1422 0%,#121929 58%,#15213b 100%);
     --hero-sh:0 10px 28px rgba(0,0,0,.4);
   }
 }
@@ -44,7 +48,9 @@
   --bg:#090c12;--card:#121722;--text:#f8fafc;--muted:#94a3b8;--line:#1e2738;
   --primary:#3b82f6;--primary-soft:rgba(59,130,246,.16);--green:#22c55e;--green-soft:rgba(34,197,94,.14);
   --red:#f43f5e;--red-soft:rgba(244,63,94,.14);--blue:#38bdf8;--blue-soft:rgba(56,189,248,.14);
-  --shadow:none;--hero-bg:#141b29;--hero-brd:rgba(255,255,255,.09);--hero-chip:rgba(255,255,255,.05);
+  --shadow:none;--hero-bg:#141b29;--hero-brd:rgba(255,255,255,.09);--hero-chip:rgba(15,23,42,.38);--hero-chip-brd:rgba(255,255,255,.11);
+  --hero-mesh-brd:rgba(165,180,252,.16);
+  --hero-surface:radial-gradient(80% 72% at 8% 108%,rgba(59,130,246,.56) 0%,rgba(59,130,246,0) 66%),radial-gradient(65% 65% at 50% 115%,rgba(99,102,241,.40) 0%,rgba(99,102,241,0) 65%),radial-gradient(78% 68% at 94% 108%,rgba(56,189,248,.34) 0%,rgba(56,189,248,0) 66%),linear-gradient(180deg,#0e1422 0%,#121929 58%,#15213b 100%);
   --hero-sh:0 10px 28px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -103,16 +109,16 @@ button,[role="button"],.wchip,.hchip,.achip,.donut-pill,.fx-chip,.split-pill,.k,
 .card h3{margin:0 0 12px;font-size:13.5px;color:var(--text);font-weight:700;letter-spacing:-.15px}
 .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:8px}
 .chead h3{margin:0}
-/* hero (Matte Obsidian Neo-Bank Card) */
-.hero{background:var(--hero-bg);color:#f8fafc;border:1px solid var(--hero-brd);border-radius:20px;
-  padding:20px 18px;margin-bottom:12px;box-shadow:var(--hero-sh)}
-.hero small{color:rgba(248,250,252,.68);font-size:12.5px;font-weight:500}
+/* hero (Obsidian Neo-Bank Card — Vivid Indigo & Blue Mesh) */
+.hero{background:var(--hero-surface);color:#f8fafc;border:1px solid var(--hero-mesh-brd);border-radius:20px;
+  padding:20px 18px;margin-bottom:12px;box-shadow:var(--hero-sh);isolation:isolate}
+.hero small{color:rgba(248,250,252,.72);font-size:12.5px;font-weight:500}
 .hero .big{font-size:32px;font-weight:800;margin:4px 0 14px;letter-spacing:-.9px;line-height:1.08}
 .hero .row{display:flex;gap:8px}
-.hero .chip{flex:1;background:var(--hero-chip);border:1px solid var(--hero-brd);border-radius:14px;padding:10px 12px}
-.hero .chip small{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:rgba(248,250,252,.7)}
+.hero .chip{flex:1;background:var(--hero-chip);border:1px solid var(--hero-chip-brd);border-radius:14px;padding:10px 12px}
+.hero .chip small{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:rgba(248,250,252,.74)}
 .hero .chip b{display:block;font-size:15.5px;font-weight:700;margin-top:4px;color:#fff}
-.hero .meta{margin-top:12px;font-size:12px;color:rgba(248,250,252,.74);line-height:1.45}
+.hero .meta{margin-top:12px;font-size:12px;color:rgba(248,250,252,.8);line-height:1.45}
 /* bar perbandingan pemasukan vs pengeluaran */
 .vs{margin-top:14px}
 .vs-bar{display:flex;height:6px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,.12)}
@@ -124,7 +130,7 @@ button,[role="button"],.wchip,.hchip,.achip,.donut-pill,.fx-chip,.split-pill,.k,
 .vs-lbl .lo{color:#fb7185}
 .vs-lbl em{font-style:normal;font-weight:600;color:rgba(248,250,252,.5);letter-spacing:.6px;font-size:10.5px}
 /* safe-to-spend banner di hero budgeting */
-.sts-pill{margin-top:12px;background:var(--hero-chip);border:1px solid var(--hero-brd);border-radius:14px;padding:10px 12px;
+.sts-pill{margin-top:12px;background:var(--hero-chip);border:1px solid var(--hero-chip-brd);border-radius:14px;padding:10px 12px;
   display:flex;align-items:center;justify-content:space-between;gap:10px}
 .sts-pill .sts-l{font-size:12px;color:rgba(248,250,252,.82);line-height:1.35}
 .sts-pill .sts-r{text-align:right;flex:none}
